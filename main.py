@@ -1,15 +1,22 @@
-from src.data_loader import fetch_binance_data
-from src.risk_metrics import RiskEngine
+# --- SCRIPT DE DIAGNOSTIC ---
+model = VolatilityModel(data['returns'])
+evt = EVTEngine(data['returns'])
 
-# 1. Get Data
-df = fetch_binance_data('BTC/USDT')
-df['returns'] = df['close'].pct_change()
+# Test GARCH
+garch_95 = model.forecast_garch_var(0.95)
+garch_99 = model.forecast_garch_var(0.99)
 
-# 2. Compute Risk
-engine = RiskEngine(df['returns'])
-var_99 = engine.historical_var(0.99)
-es_99 = engine.expected_shortfall(0.99)
+# Test EVT
+evt_95 = evt.calculate_evt_var(0.95)
+evt_99 = evt.calculate_evt_var(0.99)
 
-print(f"--- Résultats BTC (99% confidence) ---")
-print(f"VaR Historique : {var_99:.2%}")
-print(f"Expected Shortfall : {es_99:.2%}")
+print(f"\n🔍 VERIFICATION DE LA SENSIBILITÉ :")
+print("-" * 40)
+print(f"GARCH 95% : {garch_95:.4%} | GARCH 99% : {garch_99:.4%}")
+print(f"EVT 95%   : {evt_95:.4%} | EVT 99%   : {evt_99:.4%}")
+print("-" * 40)
+
+if abs(garch_99) > abs(garch_95):
+    print("✅ LOGIQUE RESPECTÉE : La VaR 99% est plus sévère que la 95%.")
+else:
+    print("❌ ERREUR : La VaR ne réagit pas au niveau de confiance.")
