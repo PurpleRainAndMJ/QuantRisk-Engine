@@ -1,6 +1,6 @@
 # 🛡️ QuantRisk-Engine: Advanced Market Risk Framework
 
-**QuantRisk-Engine** est une plateforme professionnelle d'analyse et de modélisation du risque de marché appliquée aux crypto-actifs. Ce projet implémente des modèles de pointe pour surpasser les limites de la loi normale, en intégrant la volatilité dynamique et la théorie des valeurs extrêmes.
+**QuantRisk-Engine** est une plateforme d'analyse et de modélisation du risque de marché appliquée aux crypto-actifs. Ce projet implémente des modèles de pointe pour surpasser les limites de la loi normale, en intégrant la volatilité dynamique et la théorie des valeurs extrêmes.
 
 ## 🚀 Fonctionnalités Clés
 
